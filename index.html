@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teleprompter</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar" aria-label="Teleprompter controls">
+      <button id="toggleBtn" class="btn" type="button" aria-pressed="false">
+        Play
+      </button>
+
+      <label class="control">
+        <span class="control__label">Speed</span>
+        <input
+          id="speed"
+          class="control__input"
+          type="range"
+          min="10"
+          max="240"
+          step="5"
+          value="70"
+          aria-label="Scroll speed"
+        />
+        <span id="speedValue" class="control__value" aria-hidden="true"></span>
+      </label>
+
+      <button id="restartBtn" class="btn btn--ghost" type="button">
+        Restart
+      </button>
+
+      <div class="hint" aria-hidden="true">Space: Play/Pause · ↑/↓: Speed</div>
+    </header>
+
+    <main class="stage">
+      <div class="viewport" id="viewport" tabindex="0" aria-label="Teleprompter">
+        <div class="fade fade--top" aria-hidden="true"></div>
+        <div class="fade fade--bottom" aria-hidden="true"></div>
+
+        <article class="paper" id="paper">
+          <div class="spacer" aria-hidden="true"></div>
+          <div id="text" class="text" aria-label="Teleprompter text"></div>
+          <div class="spacer spacer--end" aria-hidden="true"></div>
+        </article>
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
+
