@@ -86,6 +86,30 @@ function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem(STORAGE.theme, theme);
   themeBtn.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  updateFavicons(theme);
+}
+
+function updateFavicons(theme) {
+  const themeFolder = theme === "dark" ? "favicon_io-forDarkmode" : "favicon_io-forLightmode";
+  
+  // Update favicon links
+  const faviconIco = document.getElementById("faviconIco");
+  const favicon16 = document.getElementById("favicon16");
+  const favicon32 = document.getElementById("favicon32");
+  const appleTouchIcon = document.getElementById("appleTouchIcon");
+  const webManifest = document.getElementById("webManifest");
+  
+  if (faviconIco) faviconIco.href = `./${themeFolder}/favicon.ico`;
+  if (favicon16) favicon16.href = `./${themeFolder}/favicon-16x16.png`;
+  if (favicon32) favicon32.href = `./${themeFolder}/favicon-32x32.png`;
+  if (appleTouchIcon) appleTouchIcon.href = `./${themeFolder}/apple-touch-icon.png`;
+  if (webManifest) webManifest.href = `./${themeFolder}/site.webmanifest`;
+  
+  // Force browser to reload favicon by adding timestamp
+  const timestamp = Date.now();
+  if (faviconIco) {
+    faviconIco.href = `./${themeFolder}/favicon.ico?v=${timestamp}`;
+  }
 }
 
 function setTextColorModeAuto() {
@@ -118,7 +142,7 @@ function applyText(raw) {
 
 function loadInitialSettings() {
   const theme = getPreferredTheme();
-  setTheme(theme);
+  setTheme(theme); // This will call updateFavicons via setTheme
   
   const themeKey = theme === "light" ? "light" : "dark";
 
